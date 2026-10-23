@@ -11,3 +11,8 @@ GitHub Pages 静态个人网站，入口 https://guanzhong2007.github.io/ 。
 盘上斗法发布目录由本地项目 scripts/package-site.mjs 生成，与本地联机共享规则引擎；浏览器适配不改动服务器版。角色插图为本项目生成图，行情为历史期货数据归一化改编，只用于虚构游戏。
 
 发布：修改静态文件，验证后提交并推送 main，由 GitHub Pages 部署。保持已有游戏的素材与许可文件。
+
+
+## 盘上斗法开源源码
+
+[完整源码、Node.js 联机服务与测试](duel/source/) · [MIT 代码许可证](duel/LICENSE) · [素材与行情来源](duel/ASSETS.md)。
