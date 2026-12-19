@@ -1,0 +1,161 @@
+.lobby {
+  background-size: auto 100%;
+  background-position: calc(60vw - 100dvh * 2.19) center;
+}
+#tracks {
+  display: grid;
+  max-height: 34dvh;
+  overflow: auto;
+  gap: 9px;
+}
+.track {
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+.track span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.track small {
+  display: block;
+}
+.track.pick {
+  border-color: #a03920;
+  background: #ffe6c6;
+}
+.track:before {
+  content: "";
+  height: 39px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#ffefcf 7%, #b34c2d 8% 26%, #223749 27% 42%, #324d61 44% 46%, #182c3b 48%);
+}
+.track span {
+  margin-right: auto;
+}
+#tip {
+  font-size: 14px;
+  color: #23465a;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: #fff6d7;
+  background: #102b3c url(../sea/dusk.webp) center/cover;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  padding: 10px 4%;
+  gap: 3vw;
+  background: #0e2738;
+  justify-content: space-between;
+}
+header strong {
+  margin-right: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 42vw;
+}
+#score {
+  color: #ffda92;
+  font-size: 21px;
+}
+#pause {
+  color: #123345;
+  flex: none;
+  padding: 7px 13px;
+}
+#line {
+  height: 4px;
+  background: #ffb458;
+}
+#board {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+}
+footer {
+  font-size: 14px;
+}
+.bind {
+  max-width: 32%;
+  margin: 3px;
+}
+#offset {
+  width: 120px;
+}
+dialog input[type="file"] {
+  font-size: 13px;
+  width: 100%;
+}
+dialog button {
+  margin: 3px;
+}
+#status {
+  color: #9f3220;
+}
+@media (max-width: 850px) {
+  .lobby {
+    background: #fff9eb;
+  }
+  header {
+    font-size: 12px;
+    padding: 8px;
+    gap: 10px;
+  }
+  #score {
+    font-size: 16px;
+  }
+  footer {
+    font-size: 12px;
+  }
+  #song {
+    max-width: 26vw;
+  }
+  #tracks {
+    max-height: 30dvh;
+  }
+}
+
+@media (max-width: 430px) and (max-height: 760px) {
+  .lobby {
+    padding-top: 23dvh;
+  }
+  .lobby:before {
+    height: 23dvh;
+  }
+  .panel {
+    padding: 18px;
+    gap: 11px;
+  }
+  .track {
+    padding: 10px;
+  }
+  .panel h1 {
+    font-size: 36px;
+  }
+  .lobby p {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 7px;
+  }
+}
+@media (min-width: 851px) {
+  .lobby {
+    background-color: #e5b678;
+    background-position: calc(60vw - max(60vw, 219dvh)) center;
+    background-size: max(60vw, 219dvh) auto;
+  }
+}

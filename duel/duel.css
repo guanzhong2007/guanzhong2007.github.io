@@ -1,0 +1,484 @@
+.face {
+  display: block;
+  aspect-ratio: 1;
+  background: url(../sea/cast.webp) 0 0/200% 200%;
+}
+#hero {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  max-width: 60%;
+  background-size: max(120vw, 200dvh) max(120vw, 200dvh);
+  background-position: var(--x) var(--y);
+  transition: opacity 0.25s;
+}
+.lobby {
+  position: relative;
+  background: #ffead0;
+  grid-template-columns: 60% 40%;
+}
+.panel {
+  z-index: 1;
+}
+#cast,
+#hand {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+#cast button {
+  padding: 5px;
+  background: #fff7e7;
+}
+#cast .face {
+  margin-bottom: 6px;
+  border-radius: 5px;
+}
+#cast .pick,
+.pick {
+  border-color: #af391e;
+  background: #ffdeae;
+  box-shadow: 0 0 0 1px #af391e;
+}
+#quote {
+  font-family: SimSun, serif;
+  font-size: 20px;
+  color: #923621;
+  min-height: 3.6em;
+}
+#session {
+  max-width: 1720px;
+  margin: auto;
+  background: #fcf6e9;
+}
+header,
+.rival,
+#wallet,
+#ticker,
+#impact,
+#deal,
+#trade label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  padding: 8px 2%;
+  height: 58px;
+}
+header strong {
+  margin-right: auto;
+  font: 28px ink;
+}
+header button,
+#trade button {
+  padding: 6px 14px;
+}
+#tick {
+  font-size: 20px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+#desk {
+  display: grid;
+  grid-template-columns: 1fr minmax(255px, 24%);
+  gap: 14px;
+  padding: 4px 2% 20px;
+  grid-template-areas: "quotes rivals" "graph rivals" "order feed";
+  grid-template-rows: auto minmax(225px, calc(100dvh - 430px)) auto;
+}
+#tickers {
+  grid-area: quotes;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+#tickers button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  align-items: center;
+  padding: 9px 14px;
+}
+#tickers b {
+  font-size: 20px;
+}
+#tickers small:last-child {
+  text-align: right;
+}
+#graph {
+  grid-area: graph;
+  background: #102d40;
+  color: #fef3dc;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+#graph canvas {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+}
+#ticker {
+  justify-content: flex-start;
+  font-size: 19px;
+}
+#ticker span {
+  margin-left: auto;
+  font-size: 13px;
+}
+#impact {
+  color: #ecd6a5;
+  font-size: 13px;
+}
+#rivals {
+  grid-area: rivals;
+  display: grid;
+  gap: 10px;
+  grid-template-rows: repeat(3, 1fr);
+}
+.rival {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid #d8c9ae;
+  cursor: pointer;
+  background: #fffcf3;
+  position: relative;
+}
+.rival .face,
+#wallet .face {
+  width: min(6vw, 92px);
+  border-radius: 8px;
+}
+.rival div {
+  margin-right: auto;
+}
+.rival small,
+.rival b,
+#wallet small,
+#wallet b {
+  display: block;
+}
+.rival button {
+  padding: 9px;
+  font-size: 13px;
+}
+.rival output {
+  position: absolute;
+  inset: auto 4px 3px;
+  background: #133345;
+  color: #fff1c4;
+  padding: 6px;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 13px;
+}
+#order {
+  grid-area: order;
+  display: grid;
+  grid-template-columns: 21% 1fr 25%;
+  gap: 16px;
+  align-items: center;
+}
+#wallet {
+  display: block;
+}
+#wallet .face {
+  width: 55px;
+  margin-bottom: 7px;
+}
+#wallet b {
+  font-size: 24px;
+}
+#hand {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 7px 0;
+  min-height: 100px;
+  grid-auto-rows: 1fr;
+}
+#hand button {
+  padding: 9px 2px;
+  font-weight: bold;
+  color: #843223;
+  border: 1px solid #cf9577;
+  background: #ffe7c3;
+  touch-action: none;
+}
+#hand button[data-id="veto"] {
+  background: #d9ebe8;
+  border-color: #77a39f;
+  color: #1a504e;
+}
+#hand button.pick {
+  background: #a13c1d;
+  color: white;
+}
+#deal {
+  font-size: 14px;
+}
+#trade input {
+  min-width: 0;
+  width: 63%;
+  padding: 6px 9px;
+}
+#trade div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 8px;
+}
+#trade button {
+  font-size: 14px;
+  padding: 7px 1px;
+}
+#trade button:first-child {
+  background: #ad3924;
+  color: white;
+}
+#trade button:nth-child(2) {
+  background: #17655f;
+  color: white;
+}
+#feed {
+  grid-area: feed;
+  max-height: 190px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 2;
+  color: #46575b;
+  border-top: 1px solid #c6b9a2;
+  padding-top: 8px;
+}
+#threat {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #922e1d;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 12px;
+  width: max-content;
+  max-width: 95vw;
+}
+#threat button {
+  color: #922e1d;
+  margin-left: 10px;
+}
+.lift {
+  position: fixed;
+  z-index: 9;
+  background: #9c3018;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 8px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.target {
+  outline: 3px solid #cb5a21;
+}
+.shock {
+  animation: bump 0.22s 2 alternate;
+}
+@keyframes bump {
+  to {
+    transform: translateX(-5px);
+    background: #ffc294;
+  }
+}
+@media (max-width: 1100px) {
+  #desk {
+    gap: 9px;
+  }
+  #order {
+    gap: 10px;
+    grid-template-columns: 20% 1fr 26%;
+  }
+  #tickers button {
+    padding: 8px;
+    display: block;
+  }
+  #tickers b {
+    margin-left: 8px;
+  }
+  #tickers small {
+    display: block;
+    text-align: left !important;
+  }
+  #hand button {
+    font-size: 13px;
+  }
+  .rival {
+    padding: 7px;
+  }
+  #wallet b {
+    font-size: 20px;
+  }
+}
+@media (max-width: 850px) {
+  .lobby {
+    padding: 0;
+  }
+  .lobby:before {
+    display: none;
+  }
+  #hero {
+    position: relative;
+    max-width: none;
+    aspect-ratio: auto;
+    height: 34dvh;
+    background-size: 200% 200vw;
+  }
+  .panel {
+    margin-top: -18px;
+  }
+  #cast {
+    max-width: 460px;
+  }
+  #quote {
+    font-size: 17px;
+    min-height: 0;
+  }
+  #desk {
+    grid-template-columns: 100%;
+    grid-template-areas: "quotes" "graph" "rivals" "order" "feed";
+    grid-template-rows: auto clamp(165px, 26dvh, 300px) auto auto auto;
+  }
+  #rivals {
+    display: grid;
+    grid-template: 1fr / repeat(3, 1fr);
+    gap: 5px;
+  }
+  .rival {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 4px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  .rival .face {
+    width: 100%;
+  }
+  .rival button {
+    padding: 3px;
+    grid-column: 1/-1;
+  }
+  .rival small {
+    font-size: 11px;
+  }
+  .rival output {
+    font-size: 11px;
+    inset: 0;
+    pointer-events: none;
+  }
+  #tickers {
+    gap: 5px;
+  }
+  #tickers button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  #tickers b {
+    display: block;
+    margin: 0;
+    font-size: 17px;
+  }
+  #tickers small {
+    font-size: 12px;
+  }
+  #tickers small:last-child {
+    display: none;
+  }
+  #order {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+  }
+  #wallet {
+    display: flex;
+    grid-column: 1/-1;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #wallet .face {
+    width: 36px;
+    margin: 0;
+  }
+  #wallet b {
+    font-size: 18px;
+  }
+  #wallet small {
+    font-size: 12px;
+  }
+  #hand {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    min-height: 0;
+  }
+  #hand button {
+    padding: 8px 1px;
+  }
+  #deal,
+  #explain,
+  #impact {
+    font-size: 12px;
+  }
+  #graph {
+    padding: 7px 10px;
+  }
+  #ticker {
+    font-size: 15px;
+  }
+  #ticker span {
+    font-size: 11px;
+  }
+  header strong {
+    font-size: 22px;
+  }
+  header button {
+    padding: 6px 9px;
+  }
+  #feed {
+    max-height: 128px;
+  }
+}
+
+.targetMe {
+  outline: 2px solid #ac3521;
+  border-radius: 10px;
+}
+.lobby p {
+  text-wrap: pretty;
+}
+#wallet {
+  cursor: pointer;
+}
+@media (max-width: 850px) {
+  #trade button {
+    min-height: 38px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1040px) {
+  .panel {
+    padding: 24px;
+  }
+  .panel h1 {
+    font-size: 46px;
+  }
+}
+@media (max-height: 600px) and (max-width: 850px) {
+  #hero {
+    display: none;
+  }
+  .panel {
+    margin: 0;
+  }
+  #cast {
+    max-width: 315px;
+  }
+}
