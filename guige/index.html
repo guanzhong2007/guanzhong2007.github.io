@@ -411,6 +411,12 @@ pre{font:12px/1.4 monospace;overflow-wrap:anywhere;white-space:pre-wrap;user-sel
 @media(orientation:landscape) and (max-height:620px){.native .front:has(#diary:not([hidden])){gap:2dvh}.native .front:has(#diary:not([hidden])) .splashMenu{font-size:clamp(14px,3.36dvh,21px)}}
 
 </style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./192.png">
+<link rel="manifest" href="./game.webmanifest">
+<link rel="stylesheet" href="../game-screen.css">
+<script src="../game-screen.js"></script>
 </head><body class="loading home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs>
 <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
@@ -447,7 +453,7 @@ pre{font:12px/1.4 monospace;overflow-wrap:anywhere;white-space:pre-wrap;user-sel
    <button data-action="quit" class="desktop"><span>退出游戏</span></button>
   </nav>
  </div>
- <div id="landingTools"><button data-action="help"><svg><use href="#info"/></svg>玩法</button><button data-action="credits"><svg><use href="#book"/></svg>制作记</button><button data-action="audio" class="audioBtn"></button><button data-action="full" class="fullBtn" aria-label="切换全屏"><svg><use href="#full"/></svg></button></div>
+ <div id="landingTools"><button data-action="help"><svg><use href="#info"/></svg>玩法</button><button data-action="credits"><svg><use href="#book"/></svg>制作记</button><button data-action="audio" class="audioBtn"></button><button data-action="full" class="fullBtn" aria-label="切换全屏"><svg><use href="#full"/></svg><span>全屏</span></button></div>
 </section>
 <div class="page" id="game" hidden>
 <header>
@@ -1789,8 +1795,7 @@ function applyConfig(){
 function audioToggle(){config.silent=!config.silent;applyConfig();writeSave();if(!config.silent)fx.play('button')}
 function full(){
  if(host){host.postMessage('fullscreen');return}
- if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
- else document.documentElement.requestFullscreen?.().catch(()=>{})
+ window.gameScreen()
 }
 function sizeBoard(){
  if(page.hidden||!W)return;
@@ -1927,7 +1932,7 @@ window.addEventListener('blur',()=>{clearOrders();drag=hover=touchButton=null});
 new ResizeObserver(sizeBoard).observe(world.parentElement);
 async function start(){
  readSave(true);
- if(host)document.body.classList.add('native');else if(!document.fullscreenEnabled)document.body.classList.add('noFull');
+ if(host)document.body.classList.add('native');
  try{
   await Promise.all(Object.entries(bitmaps).map(async([key,src])=>{
    const pic=new Image();assets[key]=pic;pic.src=src;

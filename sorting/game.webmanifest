@@ -1,0 +1,22 @@
+{
+  "name": "暴力分拣 · 夜班调度",
+  "short_name": "暴力分拣",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#101c25",
+  "background_color": "#101c25",
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
