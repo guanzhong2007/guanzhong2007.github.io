@@ -25,7 +25,12 @@
       '在手机浏览器菜单中选择「安装应用」或「添加到主屏幕」。') +
       '从新图标启动游戏，再把手机横过来。';
     box.innerHTML='<strong>'+(already?'已在独立窗口中':'当前浏览器无法直接全屏')+'</strong><p>'+text+'</p><button type="button">知道了</button>';
-    box.querySelector('button').onclick=()=>box.close();
+    const closeButton = box.querySelector('button');
+    // A touch that opened the dialog on pointerup can still dispatch a click here.
+    let pressed = false;
+    closeButton.onpointerdown = () => { pressed = true };
+    closeButton.onpointercancel = () => { pressed = false };
+    closeButton.onclick = event => { if (!event.detail || pressed) box.close() };
     box.onclose=()=>box.remove();
     d.body.append(box);
     box.showModal();
